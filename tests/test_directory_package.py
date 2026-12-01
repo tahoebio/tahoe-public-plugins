@@ -420,7 +420,7 @@ def test_the_marketplace_adapter_declares_no_hooks_and_is_within_limits():
     adapter = common.load_json(common.REPO_ROOT / common.CLAUDE_ADAPTER_REL)
     assert "hooks" not in adapter
     assert 1 <= len(adapter["description"]) <= DESCRIPTION_MAX
-    assert adapter["author"]["name"] == "Tahoe Bio"
+    assert adapter["author"]["name"] == "Tahoe Labs"
 
 
 def test_no_plugin_file_is_a_symlink():

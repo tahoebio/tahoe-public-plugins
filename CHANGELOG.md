@@ -3,7 +3,11 @@
 All notable changes to this repository are recorded here. This project adheres
 to semantic versioning.
 
-## 0.5.4 — unreleased
+## 0.5.5
+
+- Update the directory display name to Tara by Tahoe Labs and identify Tahoe Labs as the publisher. Existing installations use the same plugin ID and MCP endpoint.
+
+## 0.5.4
 
 - Add the native Antigravity MCP configuration and installation guide so the
   plugin brings in both its scientific skill and Tahoe’s hosted data server.

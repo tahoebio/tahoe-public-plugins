@@ -1,7 +1,7 @@
 {
   "name": "tahoe-public",
   "interface": {
-    "displayName": "Tahoe Bio Plugins"
+    "displayName": "Tahoe Labs Plugins"
   },
   "plugins": [
     {
