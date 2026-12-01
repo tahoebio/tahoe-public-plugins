@@ -25,7 +25,7 @@ from scripts import common  # noqa: E402
 CONTRACT_REL = "tests/fixtures/public_tool_contract.json"
 EXAMPLES_REL = "tests/fixtures/tool_examples.json"
 #: The server version the public tool snapshot was exported from.
-CONTRACT_SERVER_VERSION = "0.5.0"
+CONTRACT_SERVER_VERSION = "0.5.8"
 EMERALD = "emerald-bay"
 TAHOE = "tahoe-100m"
 EMERALD_MINIMUM = (0, 4, 0)

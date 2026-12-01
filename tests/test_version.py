@@ -1,5 +1,7 @@
 """Version consistency: one metadata authority, mirrored where it must be."""
 
+import re
+
 import pytest
 
 from scripts import common
@@ -52,3 +54,13 @@ def test_tooling_version_matches_plugin_version():
 def test_version_is_recorded_in_changelog():
     changelog = (common.REPO_ROOT / "CHANGELOG.md").read_text()
     assert _plugin_version() in changelog
+
+
+@pytest.mark.parametrize("rel", ["README.md", "docs/install.md", "llms.txt"])
+def test_update_instructions_name_the_plugin_version_to_verify(rel):
+    # Each update path ends by checking the installed manifest's version. A
+    # value left behind by an earlier release tells the user to expect a
+    # version the catalog no longer installs.
+    text = " ".join((common.REPO_ROOT / rel).read_text(encoding="utf-8").split())
+    named = re.findall(r"installed (?:Tara )?manifest shows `([^`]+)`", text)
+    assert named == [_plugin_version()], rel

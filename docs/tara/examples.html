@@ -54,7 +54,7 @@
       <section id="pathway">
         <h2>Do capivasertib and alpelisib lower PI3K/AKT output?</h2>
         <blockquote>Compare capivasertib and alpelisib in Tahoe-100M at 5 µM. Which readout is validated for PI3K/AKT? How many cell lines score below vehicle for each drug? Repeat with the similarly named Hallmark set.</blockquote>
-        <p>When discovery advertises the signatures panel, Tara can look up the validated readout with <code>get_validated_signatures</code> before requesting scores. The v02 panel selected <code>PROGENY_PI3K_B</code> for this process. A lower score is consistent with reduced transcriptional output.</p>
+        <p>When discovery advertises the signatures panel, Tara can look up the validated readout with <code>get_validated_signatures</code> before requesting scores. The panel selects <code>PROGENY_PI3K_B</code> for this process. A lower score is consistent with reduced transcriptional output.</p>
         <figure>
           <figcaption>Cell lines with a validated PI3K/AKT score below vehicle</figcaption>
           <div class="figline"><span>Capivasertib</span><span class="track" aria-hidden="true"><span style="width: 74%"></span></span><b>37 / 50</b></div>
@@ -67,7 +67,7 @@
       <section id="apoptosis">
         <h2>What if a process has no validated readout?</h2>
         <blockquote>Does the Tahoe Signatures panel have a validated readout for apoptosis? Tell me what the registry found before scoring anything.</blockquote>
-        <p>In v02 the tested apoptosis readout failed validation. Tara should report that outcome and stop before scoring. The absence of a validated score leaves the biological question open.</p>
+        <p>The tested apoptosis readout failed validation. Tara should report that outcome and stop before scoring. The absence of a validated score leaves the biological question open.</p>
       </section>
       <section id="growth">
         <h2>What does Emerald Bay measure?</h2>

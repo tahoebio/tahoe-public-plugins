@@ -62,7 +62,9 @@ Apply these rules whenever a pathway or program answer uses the panel. Read the
 
 1. **Use the readout.** Report every other set as exploratory, including a set
    that passed validation but is not the readout (`passed_not_readout`). Only
-   `validated_v02` rows carry the validated label; `gold_release` rows are
+   the panel's own rows carry the validated label. Their `score_source` is
+   `validated_` plus the version of the panel release in `list_releases`:
+   `validated_v03` for `tahoe-signatures/v03`. `gold_release` rows are
    exploratory. A `source_authority` readout (the metabolic Hallmarks) was
    released from its source and never tested; say so.
 2. **No readout, no substitute.** A process with no validated readout
@@ -89,8 +91,8 @@ Apply these rules whenever a pathway or program answer uses the panel. Read the
    an adjusted value as the release's. Before attributing a change to the
    process, check whether it tracks proliferation, and report that caveat.
 8. **Never compare scores across gene sets.** Compare one set across
-   conditions. Do not rank processes by score size, and do not treat a
-   `validated_v02` value and a `gold_release` value as interchangeable.
+   conditions. Do not rank processes by score size, and do not treat a panel
+   value (`validated_v03`) and a `gold_release` value as interchangeable.
 9. **Caveat DepMap-only readouts for drug claims.** Read `arms` before a drug
    claim. Where only DepMap genetics supports a readout, the Tahoe-100M arm was
    not testable and no drug class was shown to move it. A drug-effect claim

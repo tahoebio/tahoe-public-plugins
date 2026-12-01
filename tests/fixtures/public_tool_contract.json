@@ -118,13 +118,13 @@
     }
   },
   "format_version": 1,
-  "server_version": "0.5.0",
+  "server_version": "0.5.8",
   "signatures": {
     "applies_to": "tahoe-100m",
     "guide_topics": [
       "validated-signatures"
     ],
-    "release": "tahoe-signatures/v02",
+    "release": "tahoe-signatures/v03",
     "tools": [
       "get_validated_signatures",
       "search_gene_sets",
@@ -136,12 +136,36 @@
       "additionalProperties": false,
       "properties": {
         "cancel_handle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
           "default": null
         },
         "intent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
           "default": null
         },
         "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
           "default": null
         }
       },
@@ -190,6 +214,23 @@
           "default": null
         },
         "drug": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fields": {
           "anyOf": [
             {
               "items": {
@@ -548,6 +589,23 @@
         },
         "dataset": {
           "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fields": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             {
               "type": "string"
             },
@@ -1732,21 +1790,69 @@
       "additionalProperties": false,
       "properties": {
         "intent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
           "default": null
         },
         "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
           "default": null
         },
         "purpose": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
           "default": null
         },
         "task_category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
           "default": null
         },
         "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
           "default": null
         },
         "useful": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
           "default": null
         }
       },
