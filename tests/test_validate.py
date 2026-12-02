@@ -213,7 +213,7 @@ def _versioned_root(tmp_path, *, adapter="9.9.9", lock="9.9.9"):
         common.PLUGIN_MANIFEST_REL,
         {"name": common.PLUGIN_NAME, "version": "9.9.9"},
     )
-    _write(tmp_path, common.CLAUDE_ADAPTER_REL, {"name": "tara", "version": adapter})
+    _write(tmp_path, common.CLAUDE_ADAPTER_REL, {"name": common.CLAUDE_MANIFEST_NAME, "version": adapter})
     (tmp_path / "pyproject.toml").write_text(
         '[project]\nname = "tahoe-public-plugins"\nversion = "9.9.9"\n'
     )

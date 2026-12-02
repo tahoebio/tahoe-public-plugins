@@ -21,6 +21,7 @@ SCHEMA_DIR = REPO_ROOT / "schemas"
 
 #: Single source of truth for the marketplace, plugin and remote-server identity.
 PLUGIN_NAME = "tara"
+CLAUDE_MANIFEST_NAME = "tahoe-tara"
 MARKETPLACE_NAME = "tahoe-public"
 MARKETPLACE_DISPLAY_NAME = "Tahoe Labs Plugins"
 #: The remote MCP server is named for the public service, never for the plugin:

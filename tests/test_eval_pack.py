@@ -527,7 +527,8 @@ def test_mcp_grader_name_matches_the_server_in_mcp_json(suite):
     config = json.loads((common.plugin_dir() / "mcp.json").read_text(encoding="utf-8"))
     server = next(iter(config["mcpServers"]))
     assert server == common.MCP_SERVER_NAME
-    expected = f"mcp__plugin_{common.PLUGIN_NAME}_{server}__get_pathway_scores"
+    adapter = common.load_json(common.REPO_ROOT / common.CLAUDE_ADAPTER_REL)
+    expected = f"mcp__plugin_{adapter['name']}_{server}__get_pathway_scores"
     assert scoped_mcp_tool("get_pathway_scores") == expected
     grader = (suite / S2 / "graders" / "use-get_pathway_scores.md").read_text(encoding="utf-8")
     assert f"tool: {expected}\n" in grader
@@ -654,16 +655,16 @@ def test_an_allowlist_entry_needs_exactly_one_known_value_or_shape(tmp_path, ent
 
 _INIT_LINE = (
     '{"type":"system","subtype":"init","tools":["Read",'
-    '"mcp__plugin_tara_tahoe-public__get_expression_slice",'
-    '"mcp__plugin_tara_tahoe-public__get_differential_expression"]}'
+    '"mcp__plugin_tahoe-tara_tahoe-public__get_expression_slice",'
+    '"mcp__plugin_tahoe-tara_tahoe-public__get_differential_expression"]}'
 )
 _CALL_LINE = (
     '{"type":"assistant","message":{"content":[{"type":"tool_use","id":"t1",'
-    '"name":"mcp__plugin_tara_tahoe-public__get_expression_slice","input":{}}]}}'
+    '"name":"mcp__plugin_tahoe-tara_tahoe-public__get_expression_slice","input":{}}]}}'
 )
 _OTHER_CALL = (
     '{"type":"assistant","message":{"content":[{"type":"tool_use","id":"t2",'
-    '"name":"mcp__plugin_tara_tahoe-public__get_pathway_scores","input":{}}]}}'
+    '"name":"mcp__plugin_tahoe-tara_tahoe-public__get_pathway_scores","input":{}}]}}'
 )
 
 

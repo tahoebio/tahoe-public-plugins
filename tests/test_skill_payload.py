@@ -113,7 +113,7 @@ def test_no_manifest_declares_a_skills_payload():
 
 def test_claude_native_adapter_declares_the_same_server_inline():
     adapter = _config(common.CLAUDE_ADAPTER_REL)
-    assert adapter["name"] == common.PLUGIN_NAME
+    assert adapter["name"] == common.CLAUDE_MANIFEST_NAME
     servers = adapter["mcpServers"]
     assert list(servers) == [common.MCP_SERVER_NAME]
     server = servers[common.MCP_SERVER_NAME]

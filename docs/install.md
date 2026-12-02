@@ -32,6 +32,10 @@ claude plugin install tara@tahoe-public
 ```
 
 Then **restart Claude Code** and sign in with `/mcp` (or on first use).
+To invoke the skill explicitly, use `/tahoe-tara:tara`. When upgrading from
+0.5.6 or earlier, change any plugin-specific tool rules from
+`mcp__plugin_tara_tahoe-public__` to `mcp__plugin_tahoe-tara_tahoe-public__`,
+keeping the tool name or wildcard at the end.
 
 ### Google Antigravity
 

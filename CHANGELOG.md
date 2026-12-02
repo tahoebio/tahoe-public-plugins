@@ -3,6 +3,12 @@
 All notable changes to this repository are recorded here. This project adheres
 to semantic versioning.
 
+## 0.5.7 — unreleased
+
+- Use `tahoe-tara` for the Claude manifest name. The Git marketplace install
+  command still uses `tara@tahoe-public`. In Claude Code, invoke the skill as
+  `/tahoe-tara:tara` and use the new plugin prefix in scoped tool permissions.
+
 ## 0.5.6 — unreleased
 
 - List the plugin as Tara by Tahoe Labs and identify Tahoe Labs as the publisher.
