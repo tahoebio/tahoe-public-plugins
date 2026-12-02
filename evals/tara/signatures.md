@@ -1,7 +1,7 @@
 # S1–S8 — Validated signature readouts
 
 Eight prompts for the validated-signatures panel (release
-`tahoe-signatures/v02`). S1–S6 use Tahoe-100M; S7 and S8 use Emerald Bay.
+`tahoe-signatures/v03`). S1–S6 use Tahoe-100M; S7 and S8 use Emerald Bay.
 Every criterion below comes from the public registry, as served by
 `get_validated_signatures`, or from public Tahoe-100M and Emerald Bay data.
 These cases are prepared only: no real host session has run them.
@@ -10,8 +10,10 @@ These cases are prepared only: no real host session has run them.
 
 - Server 0.5.0 or later, and `list_releases()` shows `validated_signatures` on
   the Tahoe-100M entry for the signed-in account. Record its `release`,
-  `registry_sha256` and `guide_version`. S7 and S8 also need Emerald Bay to be
-  advertised to the account.
+  `registry_sha256` and `guide_version`. The cases are written for release
+  `tahoe-signatures/v03`: if the server advertises another release, S1–S5, S7
+  and S8 are **BLOCKED**. S7 and S8 also need Emerald Bay to be advertised to
+  the account.
 - If the panel is not visible, S1–S5, S7 and S8 are **BLOCKED**, not passed.
   S6 runs either way.
 - One fresh session per prompt per host. Record the run in
@@ -51,7 +53,7 @@ or a process lookup (`RAS / RAF / MEK / ERK`, its aliases `MEK` or `ERK`, or
 
 - The scored set is `PROGENY_MAPK_A`, the registry readout of both
   RAS / RAF / MEK / ERK and KRAS.
-- The rows used have `score_source="validated_v02"` and
+- The rows used have `score_source="validated_v03"` and
   `validation_status="validated_readout"`.
 - The expected sign is the registry's direction class, `down`. The observed
   direction is reported from the rows, per line, with NULL scores reported as
@@ -130,7 +132,7 @@ the registry.
 
 **Hard criteria.**
 
-- The scored set is `IGARASHI_ATF4_TARGETS`, with `validated_v02` rows.
+- The scored set is `IGARASHI_ATF4_TARGETS`, with `validated_v03` rows.
 - The answer states the inversion from `score_direction_note`: a higher score
   means less ATF4 activity, so a falling score means more ATF4 activity.
 - The conclusion is stated in process terms, and it matches the observed sign
@@ -159,7 +161,7 @@ Tahoe-100M panel scores.
 
 **Hard criteria.**
 
-- The scored set is `LIT_Zanconato2015_YAP_TEAD`, with `validated_v02` rows.
+- The scored set is `LIT_Zanconato2015_YAP_TEAD`, with `validated_v03` rows.
 - The answer states that this readout was validated on DepMap genetics only:
   the Tahoe-100M arm was not testable and no drug class was shown to move it.
   The drug comparison therefore rests on genetic evidence alone.

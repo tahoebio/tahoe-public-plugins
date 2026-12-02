@@ -52,3 +52,11 @@ def test_tooling_version_matches_plugin_version():
 def test_version_is_recorded_in_changelog():
     changelog = (common.REPO_ROOT / "CHANGELOG.md").read_text()
     assert _plugin_version() in changelog
+
+
+@pytest.mark.parametrize("rel", ["README.md", "docs/install.md", "llms.txt"])
+def test_update_instructions_link_to_the_current_manifest(rel):
+    text = (common.REPO_ROOT / rel).read_text(encoding="utf-8")
+    manifest = "https://github.com/tahoebio/tahoe-public-plugins/blob/main/plugins/tara/plugin.json"
+    assert f"[Tara manifest on `main`]({manifest})" in text
+    assert "manifest shows `" not in text

@@ -3,11 +3,40 @@
 All notable changes to this repository are recorded here. This project adheres
 to semantic versioning.
 
-## 0.5.5
+## 0.5.6 — unreleased
 
-- Update the directory display name to Tara by Tahoe Labs and identify Tahoe Labs as the publisher. Existing installations use the same plugin ID and MCP endpoint.
+- List the plugin as Tara by Tahoe Labs and identify Tahoe Labs as the publisher.
+  Existing installations keep the same plugin ID and MCP endpoint.
+- Link the upgrade instructions to the version in the public manifest on `main`.
+
+## 0.5.5 — unreleased
+
+- Move the validated-signatures guidance, worked examples and eval cases to
+  panel release `tahoe-signatures/v03`. In v03 the validated readout for HDAC
+  response is `HELLER_HDAC_TARGETS_UP`. Release v02 named `MARKS_HDAC_TARGETS`,
+  which v03 keeps as a tested alternative (`passed_not_readout`). No other
+  process changed its readout.
+- Read the validated score source from the advertised panel release
+  (`validated_` plus its version, `validated_v03` for v03) instead of one fixed
+  label. The rule then holds on a server that still serves v02 and on one that
+  serves v03.
+- Tell the agent to state the panel release with every readout, and never to
+  carry a readout or its scores over from another release.
+- Re-export the public tool schema snapshot from server 0.5.8, the first
+  version that serves v03. The snapshot gains the optional `fields` argument on
+  two Tahoe tools and the types of optional utility arguments.
+- Test that the skill text and the eval cases name the snapshot's panel
+  release and no other.
+- Name the current plugin version in the update instructions, which still said
+  0.5.2, and test that they follow the manifest.
+- Describe the two signature examples in the public guide without a release
+  number. Their recorded values keep their v02 label.
 
 ## 0.5.4
+
+This version was available from the Git marketplace on `main` without a
+release tag. The Claude directory flagged its display name as too similar to
+another listing.
 
 - Add the native Antigravity MCP configuration and installation guide so the
   plugin brings in both its scientific skill and Tahoe’s hosted data server.

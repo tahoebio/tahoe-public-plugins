@@ -398,7 +398,7 @@ wheels = [
 
 [[package]]
 name = "tahoe-public-plugins"
-version = "0.5.5"
+version = "0.5.6"
 source = { virtual = "." }
 
 [package.dev-dependencies]

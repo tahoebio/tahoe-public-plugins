@@ -42,7 +42,8 @@ labelled as preclinical.
      and a `releases` entry with `dataset="emerald-bay"`. The Tahoe floor does
      not cover Emerald.
    - **Validated signatures: 0.5.0.** The panel is on only when the Tahoe-100M
-     entry carries `validated_signatures`. Otherwise no gene set is validated.
+     entry carries `validated_signatures`; record its `release`. Otherwise no
+     gene set is validated.
 
    If one returns no usable version, try the other endpoint's; if neither
    yields one, report compatibility as unknown. Health alone does not
@@ -124,10 +125,11 @@ not a scan-cost cap. Read [references/sql-guidance.md](references/sql-guidance.m
 - When the user names a gene set, score that set under its served name and
   label it by its `validation_status`. Add the readout beside it, labelled;
   never answer with the readout in its place.
-- Read `score_source` and `validation_status` on every Tahoe row. Only
-  `validated_v02` rows carry the validated label; report `gold_release` rows
-  as exploratory. `no_validated_readout` means nothing was scored: say so and
-  substitute no other set.
+- Read `score_source` and `validation_status` on every Tahoe row. Only panel
+  rows carry the validated label; their source is `validated_` plus the
+  advertised panel version (`validated_v03` for `tahoe-signatures/v03`).
+  Report `gold_release` rows as exploratory. `no_validated_readout` means
+  nothing was scored: say so and substitute no other set.
 - The arms are DepMap genetics, Tahoe-100M drug classes and Tahoe proprietary
   single-cell drug data (unpublished). The proprietary arm is a verdict only.
   Pending licence review, DepMap is a verdict plus the tested contrast. Only
