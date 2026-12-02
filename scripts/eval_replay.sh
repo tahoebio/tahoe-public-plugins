@@ -49,7 +49,7 @@ runner_status=0
 claude plugin eval "$WORK/plugin" \
   --tag release \
   --mocks off \
-  --allow-tools "mcp__plugin_tara_tahoe-public__*" \
+  --allow-tools "mcp__plugin_tahoe-tara_tahoe-public__*" \
   --ablation none \
   --runs 1 \
   --max-cost-usd "$MAX_COST_USD" \

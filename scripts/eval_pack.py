@@ -49,7 +49,7 @@ def scoped_mcp_tool(tool: str) -> str:
     if tool == "Skill":
         return tool
     return MCP_TOOL_NAME.format(
-        plugin=common.PLUGIN_NAME, server=common.MCP_SERVER_NAME, tool=tool
+        plugin=common.CLAUDE_MANIFEST_NAME, server=common.MCP_SERVER_NAME, tool=tool
     )
 
 

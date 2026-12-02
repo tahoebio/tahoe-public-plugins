@@ -25,7 +25,7 @@ uv run python "$ROOT/scripts/eval_probe.py" \
 claude plugin eval "$WORK/plugin" \
   --case live-probe \
   --mocks off \
-  --allow-tools "mcp__plugin_tara_tahoe-public__*" \
+  --allow-tools "mcp__plugin_tahoe-tara_tahoe-public__*" \
   --ablation none \
   --runs 1 \
   --threshold 1.0 \

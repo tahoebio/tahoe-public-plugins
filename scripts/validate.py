@@ -95,9 +95,9 @@ def _validate_claude_catalog(catalog: dict, rel: str, root: Path) -> str:
 def _validate_claude_adapter(root: Path) -> None:
     """Claude's native manifest, with the MCP server declared inline."""
     adapter = common.load_json(root / common.CLAUDE_ADAPTER_REL)
-    if adapter.get("name") != common.PLUGIN_NAME:
+    if adapter.get("name") != common.CLAUDE_MANIFEST_NAME:
         raise common.RepoError(
-            f"{common.CLAUDE_ADAPTER_REL}: name must be {common.PLUGIN_NAME!r}"
+            f"{common.CLAUDE_ADAPTER_REL}: name must be {common.CLAUDE_MANIFEST_NAME!r}"
         )
     _require_code_license(adapter, common.CLAUDE_ADAPTER_REL)
 

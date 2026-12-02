@@ -851,7 +851,7 @@ is:
 EVAL_PROBE_MCP_URL='https://…' scripts/eval_probe.sh
 ```
 
-That runs `--mocks off` and `--allow-tools "mcp__plugin_tara_tahoe-public__*"`
+That runs `--mocks off` and `--allow-tools "mcp__plugin_tahoe-tara_tahoe-public__*"`
 against the copy.
 
 Outcome: not run. The eval runner was not invoked for this change, so there
