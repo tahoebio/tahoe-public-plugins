@@ -128,9 +128,15 @@ def test_panel_version_is_numeric_and_fails_closed(version, expected, call):
     [
         ({"advertised_signatures": None}, "signatures_unavailable"),
         ({"advertised_signatures": {}}, "signatures_unavailable"),
-        ({"advertised_signatures": "tahoe-signatures/v02"}, "signatures_unavailable"),
+        # The right release in the wrong shape: refused for the shape alone.
+        ({"advertised_signatures": "tahoe-signatures/v03"}, "signatures_unavailable"),
         (
             {"advertised_signatures": {"release": "tahoe-signatures/v99"}},
+            "signatures_unavailable",
+        ),
+        # The previous release: the worked examples are not written for it.
+        (
+            {"advertised_signatures": {"release": "tahoe-signatures/v02"}},
             "signatures_unavailable",
         ),
         ({"discovery_ok": False}, "discovery_incomplete"),

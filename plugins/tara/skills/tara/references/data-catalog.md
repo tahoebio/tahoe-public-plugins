@@ -55,15 +55,21 @@ result provenance for the current populations, controls and definitions.
 
 ## Validated signature panel
 
-- **What it is.** The Tahoe Signatures panel, release `tahoe-signatures/v02`,
+- **What it is.** The Tahoe Signatures panel, release `tahoe-signatures/v03`,
   names one validated readout per cancer process and records its evidence,
   caveats and tested alternatives. It is not a dataset.
+- **Releases.** `list_releases` reports the panel release being served. A new
+  release can change a process's readout: v03 names `HELLER_HDAC_TARGETS_UP`
+  for HDAC response, where v02 named `MARKS_HDAC_TARGETS`. State the panel
+  release with every readout, and never carry a readout or its scores over
+  from another release.
 - **Availability.** Server 0.5.0 or later. The panel is visible only when the
   Tahoe-100M `list_releases` entry carries `validated_signatures`, which
   reports the release, process and signature counts, tools, scope and arm
   labels. Absent means off for this account: no gene set is validated.
 - **Tahoe-100M.** The released signatures (readouts and composite components)
-  are scored from the panel's own table (`score_source="validated_v02"`): the
+  are scored from the panel's own table (`score_source="validated_v03"` in
+  release v03; the suffix is the served release's version): the
   treated pseudobulk VISION score minus the mean of same-line vehicle samples
   on the same plate. A NULL score means no vehicle on that plate, not zero.
   Every other set reads the released VISION store (`gold_release`).

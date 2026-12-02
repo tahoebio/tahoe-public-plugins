@@ -46,6 +46,7 @@ alone never establishes a dataset's availability or numeric correctness.
 | 0.4.0 Emerald Bay | 0.4.0 or later plus advertised capabilities | Explicit dataset on every guide/data/SQL call; real host acceptance still required. |
 | 0.5.0 Tahoe-100M and Emerald Bay | Unchanged from 0.4.0 | Legacy calls, including named `gene_sets` requests, are unchanged. |
 | 0.5.0 validated signatures | 0.5.0 or later plus `validated_signatures` in discovery | The server default is off. Prepared and checked offline only; real host acceptance still required. |
+| 0.5.5 validated signatures, panel release v03 | Unchanged; server 0.5.8 is the first to serve `tahoe-signatures/v03` | The skill reads the validated score source from the advertised panel release, so its rule holds for v02 and v03. Worked examples and eval cases are written for v03. Checked offline against the 0.5.8 tool schemas; real host acceptance still required. |
 
 For an Emerald request, require a successful, untruncated `list_releases`
 response with the Emerald entry and requested capabilities. A legacy Tahoe-only

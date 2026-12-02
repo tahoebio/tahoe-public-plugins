@@ -81,7 +81,7 @@ VISION store, without a validation label.
 
 ## Validated signature worked calls
 
-The Tahoe Signatures panel (release `tahoe-signatures/v02`) names one validated
+The Tahoe Signatures panel (release `tahoe-signatures/v03`) names one validated
 readout per cancer process. It is on only when `list_releases()` shows
 `validated_signatures` on the Tahoe-100M entry; otherwise these calls return
 `not_found`, and every gene set is unvalidated. The process names and aliases
@@ -125,7 +125,7 @@ A mixed request reads each set from its own source in one bounded query:
 
 | `gene_set` | `score_source` | `validation_status` | Report as |
 |---|---|---|---|
-| `PROGENY_MAPK_A` | `validated_v02` | `validated_readout` | the validated readout |
+| `PROGENY_MAPK_A` | `validated_v03` | `validated_readout` | the validated readout |
 | `HALLMARK_KRAS_SIGNALING` | `gold_release` | `passed_not_readout` | exploratory |
 
 The two sources share samples, keys and the cell-line join, but their values

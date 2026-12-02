@@ -563,7 +563,7 @@
       }
     },
     "signatures_visible": {
-      "server_version": "0.5.0",
+      "server_version": "0.5.8",
       "advertised_datasets": [
         "tahoe-100m",
         "emerald-bay"
@@ -612,7 +612,7 @@
         }
       },
       "advertised_signatures": {
-        "release": "tahoe-signatures/v02"
+        "release": "tahoe-signatures/v03"
       }
     },
     "signatures_hidden": {
