@@ -1,7 +1,5 @@
 """Version consistency: one metadata authority, mirrored where it must be."""
 
-import re
-
 import pytest
 
 from scripts import common
@@ -57,10 +55,8 @@ def test_version_is_recorded_in_changelog():
 
 
 @pytest.mark.parametrize("rel", ["README.md", "docs/install.md", "llms.txt"])
-def test_update_instructions_name_the_plugin_version_to_verify(rel):
-    # Each update path ends by checking the installed manifest's version. A
-    # value left behind by an earlier release tells the user to expect a
-    # version the catalog no longer installs.
-    text = " ".join((common.REPO_ROOT / rel).read_text(encoding="utf-8").split())
-    named = re.findall(r"installed (?:Tara )?manifest shows `([^`]+)`", text)
-    assert named == [_plugin_version()], rel
+def test_update_instructions_link_to_the_current_manifest(rel):
+    text = (common.REPO_ROOT / rel).read_text(encoding="utf-8")
+    manifest = "https://github.com/tahoebio/tahoe-public-plugins/blob/main/plugins/tara/plugin.json"
+    assert f"[Tara manifest on `main`]({manifest})" in text
+    assert "manifest shows `" not in text

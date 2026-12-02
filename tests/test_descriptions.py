@@ -84,9 +84,9 @@ def test_no_forbidden_term_in_manifest_text(word):
 
 def test_interface_fields():
     interface = _interface()
-    assert interface["displayName"] == "Tara"
+    assert interface["displayName"] == _claude()["displayName"] == "Tara by Tahoe Labs"
     assert interface["shortDescription"] == "Explore drug-response data"
-    assert interface["developerName"] == "Tahoe Bio"
+    assert interface["developerName"] == "Tahoe Labs"
     assert interface["category"] == "Scientific Research"
     assert interface["capabilities"] == ["Read"]
     assert interface["websiteURL"] == "https://tara.tahoebio.io/"
@@ -161,4 +161,4 @@ def test_manifest_text_states_the_signatures_panel_only_in_the_scope_clause():
 
 
 def test_claude_adapter_names_the_author():
-    assert _claude()["author"] == {"name": "Tahoe Bio"}
+    assert _claude()["author"] == {"name": "Tahoe Labs"}

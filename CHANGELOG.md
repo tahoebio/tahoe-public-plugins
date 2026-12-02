@@ -3,6 +3,12 @@
 All notable changes to this repository are recorded here. This project adheres
 to semantic versioning.
 
+## 0.5.6 — unreleased
+
+- List the plugin as Tara by Tahoe Labs and identify Tahoe Labs as the publisher.
+  Existing installations keep the same plugin ID and MCP endpoint.
+- Link the upgrade instructions to the version in the public manifest on `main`.
+
 ## 0.5.5 — unreleased
 
 - Move the validated-signatures guidance, worked examples and eval cases to
@@ -26,7 +32,11 @@ to semantic versioning.
 - Describe the two signature examples in the public guide without a release
   number. Their recorded values keep their v02 label.
 
-## 0.5.4 — unreleased
+## 0.5.4
+
+This version was available from the Git marketplace on `main` without a
+release tag. The Claude directory flagged its display name as too similar to
+another listing.
 
 - Add the native Antigravity MCP configuration and installation guide so the
   plugin brings in both its scientific skill and Tahoe’s hosted data server.
