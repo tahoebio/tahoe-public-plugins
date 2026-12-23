@@ -32,9 +32,9 @@ For [Google Antigravity](https://tahoebio.github.io/tahoe-public-plugins/tara/#a
 ## Example prompts
 
 - Which MEK and RAF inhibitors are in Tahoe's data?
+- Which validated readout measures HDAC response in Tahoe's data, and how does
+  Panobinostat score?
 - Does binimetinib up- or down-regulate KRAS signaling in Tahoe's data?
-- In Tahoe's data, is Pitavastatin's stronger YAP suppression than
-  Pravastatin's driven by greater on-target activity?
 
 ## Data flow and limits
 

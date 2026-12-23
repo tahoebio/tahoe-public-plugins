@@ -55,7 +55,9 @@ result provenance for the current populations, controls and definitions.
 
 ## Validated signature panel
 
-- **What it is.** The Tahoe Signatures panel, release `tahoe-signatures/v03`,
+- **What it is.** The Tahoe Signatures panel, release `tahoe-signatures/v03`
+  (42 cancer processes evaluated, 34 validated, 39 released signatures;
+  bioRxiv preprint doi:10.64898/2026.12.03.771174v1),
   names one validated readout per cancer process and records its evidence,
   caveats and tested alternatives. It is not a dataset.
 - **Releases.** `list_releases` reports the panel release being served. A new

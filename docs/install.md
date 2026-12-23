@@ -91,6 +91,30 @@ Ask the agent to list the available dataset releases. A successful call confirms
 the connection and the signed-in account. The full step-by-step verification is
 in `docs/install-verification.md`.
 
+### Dataset and panel availability
+
+Your account's `list_releases()` response is the access authority:
+
+- **Tahoe-100M (`tahoe-100m/v1`)** — available across public accounts (minimum
+  server 0.3.9).
+- **Tahoe Signatures (`tahoe-signatures/v03`)** — validated pathway-readout
+  layer on Tahoe-100M covering 42 cancer processes (34 validated, 39 released
+  signatures, including `HELLER_HDAC_TARGETS_UP` for HDAC response;
+  [bioRxiv preprint](https://www.biorxiv.org/content/10.64898/2026.12.03.771174v1)).
+  Available when the server (0.5.0+, `tahoe-signatures/v03` from 0.5.8+)
+  advertises `validated_signatures` on the Tahoe-100M `list_releases()` entry.
+- **Emerald Bay (`emerald-bay/v1`)** — availability depends on server release
+  and account rollout (minimum server 0.4.0 plus an explicit `emerald-bay`
+  entry and capabilities in `list_releases()`). If absent, Tara reports it
+  unavailable instead of substituting Tahoe-100M.
+
+## Claude Team & Enterprise lab admins
+
+Admins can connect an entire research team using Claude-issued auto-connect
+with institutional domain allowlisting or an explicit member roster — no static
+API keys required. See
+[docs/claude-admin-autoconnect.md](claude-admin-autoconnect.md).
+
 ## Update Tara
 
 > Install Tara from `tahoebio/tahoe-public-plugins` on the `main` channel (do
@@ -112,9 +136,10 @@ in `docs/install-verification.md`.
 > Codex marketplace upgrades are not documented, so this explicit upgrade is the
 > supported user path. Compare the installed plugin’s `version` with the
 > [Tara manifest on `main`](https://github.com/tahoebio/tahoe-public-plugins/blob/main/plugins/tara/plugin.json).
-> Then make a signed-in `list_releases` call and an Emerald call with
-> `dataset="emerald-bay"`; Tahoe requests still work. Your account's release
-> list is the access authority.
+> Then make a signed-in `list_releases` call to confirm which datasets
+> (`tahoe-100m/v1`, and `emerald-bay/v1` when enabled for your account) and
+> panels (`tahoe-signatures/v03` when advertised) are available. Your account's
+> release list is the access authority.
 
 An organization **administrator**, not this repository, may centrally turn
 Claude auto-update on using managed

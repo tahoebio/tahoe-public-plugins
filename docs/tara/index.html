@@ -54,7 +54,9 @@
           <dt>Tahoe-100M</dt>
           <dd>A single-cell perturbation atlas of more than 100 million single-cell profiles, from 50 cancer cell lines exposed to 1,100 small-molecule drug treatments. A treatment is one drug at one dose. Tahoe released it in 2025 as the largest single-cell dataset then available. Use it to ask how a drug changes gene expression and pathway activity, and how that differs between cell lines. <a href="https://huggingface.co/datasets/tahoebio/Tahoe-100M">Dataset card</a> · <a href="https://www.biorxiv.org/content/10.1101/2025.02.20.639398v1">Preprint</a> · <a href="https://www.tahoebio.ai/news/open-sourcing-tahoe-100m">Release announcement</a>.</dd>
           <dt>Emerald Bay</dt>
-          <dd>More than 1.8 million single-cell profiles from 52 cell lines and 91 drug treatments, including drug combinations at several doses. It pairs single-cell gene expression with a five-day growth-response measurement for each cell line and treatment. Use it to relate what a drug does to gene expression with how well the cells grow. <a href="https://huggingface.co/datasets/tahoebio/EmeraldBay">Dataset card</a>.</dd>
+          <dd>More than 1.8 million single-cell profiles from 52 cell lines and 91 drug treatments, including drug combinations at several doses. It pairs single-cell gene expression with a five-day growth-response measurement for each cell line and treatment. Use it to relate what a drug does to gene expression with how well the cells grow. Availability (<code>emerald-bay/v1</code>) depends on server release and rollout; confirm access via <code>list_releases()</code>. <a href="https://huggingface.co/datasets/tahoebio/EmeraldBay">Dataset card</a>.</dd>
+          <dt>Tahoe Signatures</dt>
+          <dd>A validated pathway-readout panel (<code>tahoe-signatures/v03</code>) layered on Tahoe-100M, evaluating 42 cancer processes (34 validated, 39 released signatures) with per-arm evidence and caveats. In v03, <code>HELLER_HDAC_TARGETS_UP</code> is the validated readout for HDAC response, and processes without a validated readout are reported rather than substituted. Availability depends on server release; confirm <code>validated_signatures</code> in <code>list_releases()</code>. <a href="https://www.biorxiv.org/content/10.64898/2026.12.03.771174v1">Preprint</a>.</dd>
         </dl>
         <p>You do not need to download either dataset or write code. Ask a question in plain language. Tara finds the matching drugs, cell lines and genes, runs the query on Tahoe’s service and returns the result with the release it used. <a href="reference.html#measurements">Compare what each dataset measures</a>.</p>
       </section>
@@ -78,7 +80,7 @@ codex mcp login tahoe-public</code></pre>
             <p>After signing in, start a new Codex session so it loads the tools.</p>
           </div>
         </div>
-        <p class="fine">For the advanced direct-server connection, open <a href="https://tara.tahoebio.io/#install-h">Install on Tahoe Public MCP</a> and choose <strong>Advanced</strong>. See Tahoe’s <a href="https://tara.tahoebio.io/install.md">current setup instructions</a> for connection details.</p>
+        <p class="fine">For the advanced direct-server connection, open <a href="https://tara.tahoebio.io/#install-h">Install on Tahoe Public MCP</a> and choose <strong>Advanced</strong>. Claude Team and Enterprise lab admins can request domain-allowlisted auto-connect using the <a href="https://github.com/tahoebio/tahoe-public-plugins/blob/main/docs/claude-admin-autoconnect.md">lab-admin setup guide</a>. See Tahoe’s <a href="https://tara.tahoebio.io/install.md">current setup instructions</a> for connection details.</p>
       </section>
       <section id="antigravity">
         <h2>Google Antigravity</h2>
@@ -103,6 +105,11 @@ agy mcp list</code></pre>
         <p>Your agent should call <code>list_releases</code> and return the release names. If Tahoe-100M appears, try a drug lookup.</p>
         <blockquote>Which MEK and RAF inhibitors are in Tahoe-100M? Group them by annotated target and name the release you used.</blockquote>
         <p>The <a href="https://tara.tahoebio.io/#demo-h">public lookup example</a> returns four MEK inhibitors and three RAF inhibitors. Select <strong>Tool calls</strong> there to see how Tara queried the drug annotations. To measure a response, <a href="examples.html#expression">compare DUSP6 expression with matched vehicle controls</a>.</p>
+        <h3>30-second starter prompts (Tahoe Signatures v03)</h3>
+        <p>Once <code>list_releases()</code> advertises <code>tahoe-signatures/v03</code>, copy and paste any of these prompts from the <a href="https://www.biorxiv.org/content/10.64898/2026.12.03.771174v1">Tahoe Signatures preprint</a>:</p>
+        <blockquote>Which validated readout measures HDAC response in Tahoe’s data, and how does Panobinostat score?</blockquote>
+        <blockquote>In Tahoe-100M, use the validated readout for KRAS / MAPK signaling to compare Trametinib across cell lines. State the panel release and score source.</blockquote>
+        <blockquote>Does the Tahoe Signatures panel have a validated readout for apoptosis? Report what the registry found before scoring anything.</blockquote>
       </section>
       <section id="connection">
         <h2>Connection help</h2>

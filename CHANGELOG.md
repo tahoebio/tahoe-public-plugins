@@ -3,6 +3,30 @@
 All notable changes to this repository are recorded here. This project adheres
 to semantic versioning.
 
+## Unreleased
+
+- Link the Tahoe Signatures bioRxiv preprint
+  (`https://www.biorxiv.org/content/10.64898/2026.12.03.771174v1`) and record
+  `tahoe-signatures/v03` scope (42 processes evaluated, 34 validated, 39
+  released signatures, including `HELLER_HDAC_TARGETS_UP` for HDAC response)
+  across `docs/tara/`, `docs/install.md`, `docs/compatibility.md`, `llms.txt`
+  and `plugins/tara/skills/tara/references/data-catalog.md`.
+- Add 30-second copy-paste starter prompts for `tahoe-signatures/v03` to
+  `docs/tara/index.html` and an HDAC response example to
+  `docs/tara/examples.html`.
+- Clarify dataset and panel rollout availability (`tahoe-100m/v1`,
+  `tahoe-signatures/v03`, and `emerald-bay/v1`) in `docs/install.md`,
+  `docs/tara/`, `README.md` and `llms.txt`, keeping `list_releases()` as the
+  access authority.
+- Replace starter prompt #2 in `plugins/tara/plugin.json` and
+  `plugins/tara/README.md` (and `tests/test_descriptions.py`) with a fast
+  HDAC response validated-readout prompt (`Panobinostat`).
+- Add `docs/claude-admin-autoconnect.md` with Claude Team/Enterprise lab-admin
+  setup instructions for domain-allowlisted auto-connect and a launch CTA
+  snippet.
+- Add `docs/directory-listings.md` with public-safe submission/refresh copy for
+  the Official MCP Registry, Cursor Directory, Smithery and Glama.
+
 ## 0.5.7 — unreleased
 
 - Use `tahoe-tara` for the Claude manifest name. The Git marketplace install
