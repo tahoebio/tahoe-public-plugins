@@ -14,6 +14,9 @@
 - Verification: https://github.com/tahoebio/tahoe-public-plugins/blob/main/docs/install-verification.md
 - Compatibility: https://github.com/tahoebio/tahoe-public-plugins/blob/main/docs/compatibility.md
 - Data and licensing: https://github.com/tahoebio/tahoe-public-plugins/blob/main/docs/data-and-licensing.md
+- Lab-admin auto-connect: https://github.com/tahoebio/tahoe-public-plugins/blob/main/docs/claude-admin-autoconnect.md
+- Directory listings: https://github.com/tahoebio/tahoe-public-plugins/blob/main/docs/directory-listings.md
+- Tahoe Signatures preprint: https://www.biorxiv.org/content/10.64898/2026.12.03.771174v1
 - Changelog: https://github.com/tahoebio/tahoe-public-plugins/blob/main/CHANGELOG.md
 
 ## Install and update
@@ -38,5 +41,6 @@ managed `extraKnownMarketplaces["tahoe-public"]` (`autoUpdate: true`) and
 
 Compare the installed plugin’s `version` with the
 [Tara manifest on `main`](https://github.com/tahoebio/tahoe-public-plugins/blob/main/plugins/tara/plugin.json).
-Then make a signed-in
-`list_releases` call and an Emerald call with `dataset="emerald-bay"`.
+Then make a signed-in `list_releases` call to verify which datasets
+(`tahoe-100m/v1`, and `emerald-bay/v1` when enabled for your account) and
+panels (`tahoe-signatures/v03` when advertised) are available.

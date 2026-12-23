@@ -69,9 +69,10 @@ Full steps, including the advanced direct-server option, are in `docs/install.md
 > Codex marketplace upgrades are not documented, so this explicit upgrade is the
 > supported user path. Compare the installed plugin’s `version` with the
 > [Tara manifest on `main`](https://github.com/tahoebio/tahoe-public-plugins/blob/main/plugins/tara/plugin.json).
-> Then make a signed-in `list_releases` call and an Emerald call with
-> `dataset="emerald-bay"`; Tahoe requests still work. Your account's release
-> list is the access authority.
+> Then make a signed-in `list_releases` call to verify which datasets
+> (`tahoe-100m/v1`, and `emerald-bay/v1` when enabled for your account) and
+> panels (`tahoe-signatures/v03` when advertised) are available. Your account's
+> release list is the access authority.
 
 An organization **administrator**, not this repository, may centrally turn
 Claude auto-update on using managed
@@ -83,6 +84,11 @@ requires a separate admin rollout and client repository read access.
 [managed setting](https://code.claude.com/docs/en/plugins/org),
 [marketplace source/ref](https://code.claude.com/docs/en/plugins/marketplace-reference),
 [Codex package/marketplace CLI](https://developers.openai.com/plugins/build/plugins).
+
+Claude Team and Enterprise lab admins can request domain-allowlisted
+auto-connect via [docs/claude-admin-autoconnect.md](docs/claude-admin-autoconnect.md).
+Multi-platform MCP directory listing copy lives in
+[docs/directory-listings.md](docs/directory-listings.md).
 
 ## Layout
 

@@ -43,7 +43,7 @@
       <div class="intro">
         <h1>Worked examples</h1>
         <p class="lead">Start with a biological question. Follow the measurement from the original prompt through to a result you can interpret.</p>
-        <p>To see the underlying queries, open the <a href="https://tara.tahoebio.io/#demo-h">six interactive examples on Tahoe Public MCP</a>. Select a question, then switch between <strong>Answer</strong> and <strong>Tool calls</strong>. Try the trametinib and DUSP6 example for a single melanoma line before comparing a different MEK inhibitor across lines below.</p>
+        <p>To see the underlying queries, open the <a href="https://tara.tahoebio.io/#demo-h">six interactive examples on Tahoe Public MCP</a>. Select a question, then switch between <strong>Answer</strong> and <strong>Tool calls</strong>. Try the trametinib and DUSP6 example for a single melanoma line before comparing a different MEK inhibitor across lines below. For background on validated pathway readouts, read the <a href="https://www.biorxiv.org/content/10.64898/2026.12.03.771174v1">Tahoe Signatures preprint</a> (42 processes evaluated, 34 validated, 39 released signatures in <code>tahoe-signatures/v03</code>).</p>
       </div>
       <section id="expression">
         <h2>How does binimetinib change DUSP6 expression?</h2>
@@ -63,6 +63,9 @@
         </figure>
         <p>The choice of readout changes the interpretation. For capivasertib, <code>HALLMARK_PI3K_AKT_MTOR_SIGNALING</code> scored <em>above</em> vehicle in 42 of the same 50 lines. That set failed validation for this process. Report it as an exploratory comparison and keep the validated score as the primary readout.</p>
         <p>These are expression-based scores in cultured cell lines. A biochemical assay would be needed to measure kinase target engagement directly.</p>
+        <h3>HDAC response in Tahoe Signatures v03</h3>
+        <blockquote>Which validated readout measures HDAC response in Tahoe’s data, and how does Panobinostat score?</blockquote>
+        <p>In <code>tahoe-signatures/v03</code> (<a href="https://www.biorxiv.org/content/10.64898/2026.12.03.771174v1">preprint</a>), Tara resolves HDAC response to <code>HELLER_HDAC_TARGETS_UP</code> (score source <code>validated_v03</code>), which replaced the earlier v02 readout. State the panel release alongside any readout, and never carry scores across panel releases.</p>
       </section>
       <section id="apoptosis">
         <h2>What if a process has no validated readout?</h2>
@@ -72,7 +75,7 @@
       <section id="growth">
         <h2>What does Emerald Bay measure?</h2>
         <blockquote>In Emerald Bay, list the available cell lines and explain the released growth-response measurement. Include the dataset release and attribution.</blockquote>
-        <p>First confirm that <code>emerald-bay</code> appears in your release list. Tara should keep that dataset selected when looking up cell lines and measurement definitions. The released value, <code>growth_rate_released</code>, describes five-day growth in vitro. Expression and growth can cover different samples, so ask which lines have both before comparing them.</p>
+        <p>First confirm that <code>emerald-bay</code> (<code>emerald-bay/v1</code>) appears in your <code>list_releases()</code> response; Emerald Bay availability depends on server release and rollout. Tara should keep that dataset selected when looking up cell lines and measurement definitions. The released value, <code>growth_rate_released</code>, describes five-day growth in vitro. Expression and growth can cover different samples, so ask which lines have both before comparing them.</p>
         <p>See the <a href="reference.html#measurements">dataset comparison</a> for other measurements and <a href="reference.html#attribution">how to cite Emerald Bay</a>.</p>
       </section>
     </main>
